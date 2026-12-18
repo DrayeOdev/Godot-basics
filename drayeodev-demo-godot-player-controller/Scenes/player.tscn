@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://hl0tro5n7yn" path="res://Scripts/Player/movement.gd" id="2_cvnsp"]
 [ext_resource type="Script" uid="uid://b38bfhkwf7ooy" path="res://Scripts/Player/camera.gd" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://dnssc6maq58f0" path="res://Scripts/Player/jumping.gd" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://bjdc8fv82g74h" path="res://Scripts/Player/sprinting.gd" id="6_x3wgy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 
@@ -25,6 +26,9 @@ script = ExtResource("2_cvnsp")
 
 [node name="Jumping" type="Node" parent="." unique_id=1425174181]
 script = ExtResource("4_vgqql")
+
+[node name="Sprinting" type="Node" parent="." unique_id=1010962826]
+script = ExtResource("6_x3wgy")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=105300968]
 mesh = SubResource("CapsuleMesh_g4v7s")

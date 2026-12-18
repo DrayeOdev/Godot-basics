@@ -20,6 +20,7 @@ func handlePhysicsState(delta: float) -> void:
 
 	if !inputDir: player.changeState("Idle")
 	elif Input.is_action_just_pressed("jump"): player.changeState("Jumping")
+	elif Input.is_action_just_pressed("Sprint"): player.changeState("Sprinting")
 
 func exitState() -> void:
 	print("Exiting state")

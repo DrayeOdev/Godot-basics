@@ -47,54 +47,74 @@ size = Vector3(3, 1, 3)
 
 [node name="Node3D" type="Node3D" unique_id=209731185]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=329593502]
+[node name="Lighting" type="Node3D" parent="." unique_id=2030227361]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=329593502]
 environment = SubResource("Environment_gjpho")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=556692920]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting" unique_id=556692920]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1861099561]
+[node name="Labels" type="Node3D" parent="." unique_id=326951640]
+
+[node name="Intro" type="Label3D" parent="Labels" unique_id=908888662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0920405, 2.6533484, -3.3196626)
+billboard = 1
+double_sided = false
+text = "Welcome to this simple demo! Hopefully this project provides you with a good understanding of how you can go about making your own character controllers!"
+outline_size = 20
+autowrap_mode = 3
+
+[node name="Controls" type="Label3D" parent="Labels" unique_id=2024698784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.552095, 3.6533484, 0.024799585)
+billboard = 1
+double_sided = false
+text = "To sprint press and hold the shift key! 
+To jump press space!"
+outline_size = 20
+autowrap_mode = 3
+
+[node name="Map" type="CSGCombiner3D" parent="." unique_id=1861099561]
 use_collision = true
 
-[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=394924482]
+[node name="CSGBox3D" type="CSGBox3D" parent="Map" unique_id=394924482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 size = Vector3(50, 1, 50)
 material = SubResource("StandardMaterial3D_7yo87")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1831095666]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Map" unique_id=1831095666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4)
 material_overlay = SubResource("StandardMaterial3D_5cjrv")
 size = Vector3(1, 3, 1)
 material = SubResource("StandardMaterial3D_5nsto")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=779316983]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Map" unique_id=779316983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 0)
 size = Vector3(2, 1, 3)
 material = SubResource("StandardMaterial3D_gjpho")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1044560982]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Map" unique_id=1044560982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 3)
 size = Vector3(3, 3, 3)
 material = SubResource("StandardMaterial3D_j0p05")
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=2051410702]
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Map" unique_id=2051410702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -9)
 radius = 3.0
 material = SubResource("StandardMaterial3D_ti1bm")
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=1842663131]
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Map" unique_id=1842663131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 0)
 mesh = SubResource("PrismMesh_g4v7s")
 material = SubResource("StandardMaterial3D_gjpho")
 
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=1112729522]
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="Map" unique_id=1112729522]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 0.5, 0)
 mesh = SubResource("PrismMesh_g4v7s")
 material = SubResource("StandardMaterial3D_gjpho")
 
 [node name="Player" parent="." unique_id=979047889 instance=ExtResource("1_5cjrv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9238744, 0)
-movSpeed = 7.5
 decel = 15.0
 jumpStr = 6.5
